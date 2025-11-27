@@ -52,7 +52,7 @@
   },
   "build": {
     "appId": "com.dreamreflextech.dreamreflex-csa",
-    "productName": "云梦镜像客户服务系统",
+    "productName": "DreamReflex-CSA-Client",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -91,7 +91,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "云梦镜像客户服务系统",
+      "shortcutName": "DreamReflex CSA Client",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico",
