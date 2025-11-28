@@ -1,10 +1,12 @@
 import { Card, Typography, Space, Grid, Alert } from 'antd'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/services/auth'
 
 const { Title, Paragraph, Text } = Typography
 
 export default function Dashboard() {
   const { user } = useAuth()
+  const navigate = useNavigate()
   const screens = Grid.useBreakpoint()
   const isMobile = !screens.md
 
@@ -60,7 +62,7 @@ export default function Dashboard() {
                 <Card 
                   size="small" 
                   hoverable 
-                  onClick={() => window.location.href = '/tickets'}
+                  onClick={() => navigate('/tickets')}
                   style={{ cursor: 'pointer' }}
                 >
                   <Space direction="vertical" size="small">
@@ -71,7 +73,7 @@ export default function Dashboard() {
                 <Card 
                   size="small" 
                   hoverable 
-                  onClick={() => window.location.href = '/tickets'}
+                  onClick={() => navigate('/tickets')}
                   style={{ cursor: 'pointer' }}
                 >
                   <Space direction="vertical" size="small">
@@ -85,7 +87,7 @@ export default function Dashboard() {
                 <Card 
                   size="small" 
                   hoverable 
-                  onClick={() => window.location.href = '/tickets'}
+                  onClick={() => navigate('/tickets?action=create')}
                   style={{ cursor: 'pointer' }}
                 >
                   <Space direction="vertical" size="small">
@@ -96,7 +98,7 @@ export default function Dashboard() {
                 <Card 
                   size="small" 
                   hoverable 
-                  onClick={() => window.location.href = '/tickets'}
+                  onClick={() => navigate('/tickets')}
                   style={{ cursor: 'pointer' }}
                 >
                   <Space direction="vertical" size="small">

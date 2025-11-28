@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Table,
   Button,
@@ -48,6 +49,7 @@ const getTicketTypeColor = (type: TicketType) => {
 export default function Tickets() {
   const { user } = useAuth()
   const { message } = App.useApp() // 使用 hooks API
+  const [searchParams, setSearchParams] = useSearchParams()
   const screens = Grid.useBreakpoint()
   const isMobile = !screens.md
   const isAdmin = user?.role === 'admin'
@@ -59,7 +61,9 @@ export default function Tickets() {
   const [pageSize, setPageSize] = useState(10)
   const [statusFilter, setStatusFilter] = useState<TicketStatus | undefined>()
 
-  const [createModalOpen, setCreateModalOpen] = useState(false)
+  // 检查 URL 参数，如果 action=create 则自动打开创建弹窗
+  const shouldOpenCreate = searchParams.get('action') === 'create'
+  const [createModalOpen, setCreateModalOpen] = useState(shouldOpenCreate)
   const [editModalOpen, setEditModalOpen] = useState(false)
   const [detailModalOpen, setDetailModalOpen] = useState(false)
   const [replyModalOpen, setReplyModalOpen] = useState(false)
@@ -100,6 +104,15 @@ export default function Tickets() {
   useEffect(() => {
     loadTickets()
   }, [page, pageSize, statusFilter])
+
+  // 处理从 URL 参数触发的创建工单
+  useEffect(() => {
+    if (shouldOpenCreate && !isAdmin) {
+      setCreateModalOpen(true)
+      // 清除 URL 参数，避免刷新时重复打开
+      setSearchParams({}, { replace: true })
+    }
+  }, [shouldOpenCreate, isAdmin, setSearchParams])
 
   // 创建工单
   const handleCreate = async (values: CreateTicketRequest) => {
