@@ -1,7 +1,7 @@
 {
   "name": "dreamreflex-csa",
-  "version": "1.0.1",
-  "description": "云梦镜像客户服务系统 - 桌面版",
+  "version": "1.0.3",
+  "description": "云梦镜像客户服务系统-桌面版",
   "main": "dist/main/main.js",
   "scripts": {
     "dev": "npm run build:main && concurrently \"npm run build:main:watch\" \"vite\" \"wait-on dist/main/main.js http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
@@ -52,7 +52,7 @@
   },
   "build": {
     "appId": "com.dreamreflextech.dreamreflex-csa",
-    "productName": "DreamReflex-CSA-Client",
+    "productName": "DreamReflexCSA",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -91,7 +91,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "DreamReflex CSA Client",
+      "shortcutName": "DreamReflex CSA",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico",
